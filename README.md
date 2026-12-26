@@ -1,7 +1,6 @@
 # Wann lohnt Verlieren? Mitgenommene Punkte im zweistufigen Turnier – Streamlit-Demo
 
-<!-- nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-mitnahme-punkte-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-mitnahme-punkte-demo.streamlit.app/)**
 
 Wurzel des **Anreiz-Astes** der Linie **„Wettbewerbsverzerrung erklärt“** (Konzepte-Reihe, Bereich Wertung und Wahl): Andere Stücke der Linie fragen, ob die **Anordnung** eines Wettbewerbs (Reihenfolge, Ort) das Ergebnis verschiebt; dieses fragt, wann eine Mannschaft einen **Anreiz** hat,
 selbst zu verzerren. Eine Mannschaft, die schon (fast) sicher weiter ist, überlegt, ob sie ihr letztes Gruppenspiel lieber verliert, weil die Endrunde dadurch leichter wird. Das Vehikel ist ein **synthetisches zweistufiges Turnier**: eine Gruppe aus vier Mannschaften, danach eine Endrunde
@@ -9,7 +8,7 @@ selbst zu verzerren. Eine Mannschaft, die schon (fast) sicher weiter ist, überl
 
 ## Kernfrage
 
-Wann ist es für eine bereits sichere Mannschaft besser, ein Spiel zu verlieren als es zu gewinnen, und was ändert die **Mitnahme von Punkten** in die zweite Stufe? In diesem Modell (Elo-Streuung 100, Schwelle ein Prozentpunkt) ist das Ergebnis ein **Anreiz, der selten ist und mit einer Mitnahme fast ganz verschwindet**:
+Wann ist es für eine bereits sichere Mannschaft besser, ein Spiel zu verlieren als es zu gewinnen, und was ändert die **Mitnahme von Punkten** in die zweite Stufe? In diesem Modell (Elo-Streuung 100, Schwelle ein Prozentpunkt) ist das Ergebnis ein **Anreiz, der selten ist und mit der Mitnahme des direkten Spiels fast ganz verschwindet**:
 ohne Mitnahme lohnt Verlieren in 2,09 % der gewürfelten Lagen, ab einer Mitnahme von 0,4 in keiner der 20.000 gewürfelten Lagen (bei Streuung 150 bei einer Mitnahme von 0,4 bis 0,6 noch in 0,0625 %, 5 von 8.000); wer das Ergebnis des Parallelspiels kennt, behält den Anreiz in einzelnen Paaren (2 von 59.675) auch bei voller Mitnahme.
 
 ## Ergebnis in Kürze
@@ -94,7 +93,7 @@ größter Abstand 1,1 · 10⁻¹⁵.
 ## Abgrenzung
 
 - [`group-knockout-demo`](https://sebastianhanisch-group-knockout-demo.streamlit.app/) (Turnierplanung) rechnet die „Schande von Gijón“: wie oft der letzte Spieltag einer Vierergruppe einen Informationsvorteil durch das Parallelergebnis oder eine Absprache zweier Mannschaften möglich macht (theoretisch und simuliert), und wie gut eine Vierergruppe das stärkste Team filtert. Hier ist es der **Anreiz einer einzelnen Mannschaft**, bei sicherem Weiterkommen zu verlieren,
-  gemessen an der Chance auf den Titel der Endrunde, und die Wirkung mitgenommener Punkte; die Absprache zweier Mannschaften (Kollusion) bleibt dort. Beide nehmen einen Remisanteil von 25 % an (so die README von `group-knockout-demo`, ob dort bei großem Stärkeabstand gekappt wird, ist nicht geprüft); diese Demo übernimmt keinen Code von dort.
+  gemessen an der Chance auf den Titel der Endrunde, und die Wirkung mitgenommener Punkte; die Absprache zweier Mannschaften (Kollusion) bleibt dort. `group-knockout-demo` setzt das Remis bei jedem Stärkeabstand auf 25 % (`gko_group.py`), diese Demo auf höchstens 25 % (ab 338,0 Elo Abstand weniger); diese Demo übernimmt keinen Code von dort.
 - Andere Stücke der Linie „Wettbewerbsverzerrung erklärt“ behandeln, was hier als Annahme steht (Zustand und Form, Rauschen gegen Verzerrung, absichtliches Verlieren im Schweizer System, die Draft-Lotterie): sie stehen in der Tabelle „Wer setzt an“ der App.
 
 ## Ehrliche Grenzen
@@ -105,8 +104,8 @@ größter Abstand 1,1 · 10⁻¹⁵.
 - **Kein Zustand, keine Absprache, keine Kosten:** keine Form nach Sieg oder Niederlage, keine Absprache von T und U, keine Prämien, kein Ruf, keine Strafen für absichtliches Verlieren. Gemessen wird der **Gewinn** (die Chance auf den Titel der Endrunde), nicht, was Verlieren kostet.
 - **Stichproben seltener Lagen:** die Anteile in den Experimenten 2 und 3 sind Stichproben gewürfelter Lagen; Anteile unter einem Zehntelprozent (zum Beispiel 0,0625 % bei σ = 150: 5 von 8.000) sind mit diesen Stichproben nur grob getroffen. „In keiner der 20.000 Lagen“ ist eine Zählung dieser Stichprobe, kein Beweis.
 - **Zustand der Gruppe vor dem letzten Spieltag ist gewürfelt, nicht gewählt:** die Lagen kommen aus der Verteilung, sie sind kein Wettbewerb mit Geschichte.
-- **Literatur (Csató, mitgenommene Punkte, Anreizverträglichkeit) nur als Hinweis, nicht im Volltext gelesen:** die Demo sagt nichts darüber, ob eine bestimmte Mitnahme (etwa die Hälfte) besonders anreizverträglich ist; sie rechnet ein Modell mit den Werten 0 bis 1.
-- **Nicht im Browser mit echten Klicks geprüft**, nur mit Streamlits AppTest; kein Linux-Lauf (Docker) durchgeführt.
+- **Keine Aussage zur Anreizverträglichkeit einer Regel:** die Demo sagt nichts darüber, ob eine bestimmte Mitnahme (etwa die Hälfte) besonders anreizverträglich ist; sie rechnet ein Modell mit den Werten 0 bis 1 und misst die Chance auf den Titel, nicht den Vorteil in Punkten oder Tordifferenz der nächsten Runde, den Csató (2022, siehe „Literatur“) betrachtet.
+- **Nicht im Browser mit echten Klicks geprüft**, nur mit Streamlits AppTest; die Tests laufen in der CI unter Linux.
 
 ## Bewusst nicht umgesetzt
 
@@ -116,11 +115,9 @@ größter Abstand 1,1 · 10⁻¹⁵.
 - **Mehr als einen Remisanteil:** die Remis-Formel ist fest.
 - **PDF-Export.**
 
-## Literatur (nicht im Volltext gelesen, Angaben nicht geprüft)
+## Literatur
 
-- Csató, L.: Arbeiten zur Anreizverträglichkeit von Turnierregeln und zur Mitnahme von Punkten in zweistufigen Turnieren (genaue Angaben nicht geprüft, Quelle nicht eingesehen).
-- Elo, A. E. (1978): The Rating of Chessplayers, Past and Present. Arco (Elo-Erwartung; aus dem Gedächtnis, Original nicht eingesehen).
-- Steele, G. L., Lea, D., Flood, C. H. (2014): Fast splittable pseudorandom number generators. *OOPSLA 2014*, 453–472 (SplitMix64; Original nicht eingesehen).
+- Csató, L. (2022): How to design a multistage tournament when some results are carried over? *OR Spectrum*, [doi:10.1007/s00291-022-00671-2](https://doi.org/10.1007/s00291-022-00671-2) (frei lesbar, Open Access). Werden in einer Gruppenphase mit Mitnahme die Ergebnisse gegen mit weiterkommende Mannschaften übernommen und die übrigen gestrichen, kann eine Mannschaft durch ein schwächeres Spiel echt besser dastehen (mehr Punkte oder bei gleichen Punkten die bessere Tordifferenz in der nächsten Runde; Proposition 1). Anreizverträglich ist es, alle Vorrundenergebnisse oder keine zu übernehmen (Proposition 2); vorgeschlagen wird die Hälfte der Punkte aus allen Vorrundenspielen. Die Demo misst etwas anderes (die Chance auf den Titel der Endrunde) und nimmt nur das direkte Spiel mit.
 
 ## Verifikation
 

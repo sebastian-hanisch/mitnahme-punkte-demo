@@ -308,10 +308,10 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 die Endrunde aus T, dem Begleiter und zwei gewürfelten Mannschaften Y, Z; Startpunkte der Endrunde = c mal die Punkte aus dem Stufe-1-Spiel gegen die andere Mannschaft derselben Gruppe; Los bei Gleichstand (gleiche Anteile).
 
 **Grenzen:** nur eine Gruppe, nur das Spiel gegen die andere Mannschaft derselben Gruppe wird mitgenommen, keine Form, keine Absprache, keine echten Mannschaften oder Daten. Der Gewinn von T ist die Wahrscheinlichkeit, die Endrunde zu gewinnen; Kosten des Verlierens sind nicht modelliert.
-Die Literatur zur Anreizverträglichkeit von zweistufigen Turnieren (Csató) ist hier nur ein Hinweis und wurde nicht im Volltext gelesen; die Demo sagt nichts darüber, ob eine bestimmte Mitnahme in einem echten Turnier besonders gut oder schlecht ist.
+Die Literatur zur Anreizverträglichkeit von zweistufigen Turnieren (Csató 2022, siehe 📐) betrachtet ein anderes Maß; die Demo sagt nichts darüber, ob eine bestimmte Mitnahme in einem echten Turnier besonders gut oder schlecht ist.
 
 **Bekannte Probleme und Unsicherheiten:** Die Anteile in den Experimenten 2 und 3 sind Stichproben gewürfelter Lagen (Standardfehler und Spanne über die Zufalls-Seeds stehen in der README); seltene Lagen (wenige Zehntel Prozent) sind mit 20.000 Lagen nur grob getroffen.
-Das Raster ist in float32 gespeichert (Rundungsfehler unter 10⁻⁶); kein Gewinn liegt näher als 5 · 10⁻⁷ an der Schwelle von einem Prozentpunkt. Im Browser mit echten Klicks ist die Demo nicht getestet, nur mit Streamlits AppTest; kein Linux-Lauf (Docker) durchgeführt.
+Das Raster ist in float32 gespeichert (Rundungsfehler unter 10⁻⁶); kein Gewinn liegt näher als 5 · 10⁻⁷ an der Schwelle von einem Prozentpunkt. Im Browser mit echten Klicks ist die Demo nicht getestet, nur mit Streamlits AppTest; die Tests laufen in der CI unter Linux.
         """
     )
 
@@ -363,7 +363,7 @@ $0 < c \le 1$ also nur an den Stellen $c \in \{1/3,\ 1/2,\ 2/3,\ 1\}$. Zwischen 
 
 $$\mathrm{VOI} = \sum_k \pi_k \max_o P_o(k) - \max_o \sum_k \pi_k P_o(k) \ \ge\ 0$$
 
-**Literatur** (nicht im Volltext gelesen, Angaben nicht geprüft): Csató, L. – Arbeiten zur Anreizverträglichkeit von Turnierregeln und zu mitgenommenen Punkten in zweistufigen Turnieren (genaue Angaben nicht geprüft); Elo, A. (1978), The Rating of Chessplayers, Past and Present (Elo-Erwartung).
+**Literatur.** L. Csató (2022): *How to design a multistage tournament when some results are carried over?*, [OR Spectrum](https://doi.org/10.1007/s00291-022-00671-2) (frei lesbar, Open Access). Er betrachtet Turniere, in denen die Ergebnisse gegen mit weiterkommende Mannschaften in die nächste Gruppenphase mitgenommen und die übrigen gestrichen werden. Dort kann eine Mannschaft durch ein schwächeres Spiel echt besser dastehen (mehr Punkte oder bei gleichen Punkten die bessere Tordifferenz in der nächsten Runde; Proposition 1). Anreizverträglich ist es, alle Vorrundenergebnisse oder keine zu übernehmen (Proposition 2); er schlägt vor, die Hälfte der Punkte aus allen Vorrundenspielen mitzunehmen. Diese Demo misst etwas anderes (die Chance auf den Titel der Endrunde) und nimmt nur das Spiel gegen die andere Mannschaft derselben Gruppe mit.
         """
     )
 
