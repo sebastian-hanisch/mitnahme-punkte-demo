@@ -93,6 +93,17 @@ Weiter unten: die **🧭 Lage Schritt für Schritt**, das **🎯 Ergebnis**, die
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/verlieren-lohnt-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+In einem Turnier mit zwei Gruppenphasen kann eine Mannschaft schon vor dem letzten Spiel sicher weiter sein. Dann bestimmt ihr Ergebnis noch mit, wer außer ihr weiterkommt, und damit, gegen wen sie in der Endrunde spielt. Verliert sie, hilft das der Mannschaft, gegen die sie gespielt hat, weiterzukommen. Ist diese schwächer als die anderen Anwärter, können damit die Aussichten auf den Turniersieg steigen. **Mitgenommene Punkte** wirken dagegen: Wer verliert, startet in der Endrunde schlechter. Die Demo rechnet für jedes Ergebnis die Chance auf den Turniersieg aus und zeigt, wie oft sich Verlieren in vielen ausgewürfelten Turnierlagen lohnt. Das Modell ist stark vereinfacht und beschreibt kein bestimmtes echtes Turnier.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/verlieren-lohnt-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das zweistufige Turnier mit Mitnahme", expanded=True):
     st.markdown(
         r"""
@@ -316,6 +327,27 @@ Das Raster ist in float32 gespeichert (Rundungsfehler unter 10⁻⁶); kein Gewi
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/verlieren-lohnt-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Stärken von sechs Mannschaften, die Ergebnisse der ersten beiden Spieltage und der Anteil $c$ der mitgenommenen Punkte. Gesucht ist $P_o$, die Wahrscheinlichkeit, dass T die Endrunde gewinnt, wenn T im letzten Gruppenspiel gegen U das Ergebnis $o$ erzielt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $e_{ab}$, $d_{ab}$ | Elo-Erwartung und Remiswahrscheinlichkeit einer Partie zwischen $a$ und $b$ |
+| $k$, $\pi_k$ | Ergebnis von V gegen W und seine Wahrscheinlichkeit |
+| $q_o(k, X)$ | Wahrscheinlichkeit, dass T und der Begleiter $X$ weiterkommen |
+| $w_o(X)$ | Wahrscheinlichkeit, dass T mit dem Begleiter $X$ die Endrunde gewinnt |
+| $c$, $s_i$ | Anteil der mitgenommenen Punkte; Startpunkte der Mannschaft $i$ in der Endrunde |
+| $b_T$, $b_X$ | Punkte aus dem Gruppenspiel zwischen T und $X$ |
+| $y$, $\bar y$ | Punkte von Y und von Z aus ihrem Spiel gegeneinander |
+| $\omega$, $p(\omega)$, $t(\omega)$ | ein Ergebnis der sechs Endrundenspiele, seine Wahrscheinlichkeit, Zahl der Mannschaften an der Spitze |
+| $G_i(\omega)$ | Punkte der Mannschaft $i$ aus ihren drei Endrundenspielen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/verlieren-lohnt-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** Stärken $r_T, r_U, r_V, r_W, r_Y, r_Z$, die Ergebnisse der ersten beiden Spieltage (die Lage), die Mitnahme $c \in [0, 1]$. **Gesucht:** $P_o$, die Wahrscheinlichkeit, dass T die Endrunde gewinnt, wenn T im Spiel T–U die Option
